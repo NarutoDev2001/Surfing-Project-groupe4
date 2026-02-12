@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Surfing Project</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #5a6c7d !important;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            margin-left: 1.5rem;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #0d6efd !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.pexels.com/photos/416978/pexels-photo-416978.jpeg?w=1200&h=600&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero .btn {
+            margin: 0 0.5rem;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Section Titles */
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+        }
+
+        .feature-card i {
+            font-size: 4rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h5 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* Testimonial Section */
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .testimonial-card-content {
+            padding: 2rem;
+        }
+
+        .testimonial-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .testimonial-card .author {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .price-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 0;
+        }
+
+        .price-card h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .price-card .price-amount {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin: 1.5rem 0;
+            color: #333;
+        }
+
+        .price-card .price-details {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-card .btn {
+            width: 100%;
+            padding: 0.7rem;
+            font-size: 0.95rem;
+        }
+
+        .price-card.featured {
+            background: #f8f9fa;
+            border: 1px solid #0d6efd;
+        }
+
+        .price-card.featured .btn {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            padding: 3rem 0;
+        }
+
+        .bg-light-custom {
+            background-color: #f8f9fa;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f8f9fa;
+            padding: 2rem 0;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .testimonial-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-container {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card i {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">The Surfing Project</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programme">Le programme</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="sessionsDropdown" role="button" data-bs-toggle="dropdown">
+                            Nos prochaines sessions
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="sessionsDropdown">
+                            <li><a class="dropdown-item" href="#">Session 1</a></li>
+                            <li><a class="dropdown-item" href="#">Session 2</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h1>Partez à l'aventure</h1>
+            <p>Découvrez notre école de surf en peer-learning</p>
+            <button class="btn btn-primary">Je m'inscris à la prochaine session</button>
+            <button class="btn btn-outline-light">Je découvre le programme</button>
+        </div>
+    </section>
+
+    <!-- 3 Points Section -->
+    <section class="bg-light-custom" id="points">
+        <div class="container">
+            <h2>The Surfing Project en 3 points</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-camera"></i>
+                        <h5>Pas chère</h5>
+                        <p>Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod. Nullam id dolor id nibh ultricies vehicula ut id elit. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-couch"></i>
+                        <h5>Relax</h5>
+                        <p>Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet fermentum. Fusce dapibus, tellus ac cursus commodo.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h5>La communauté</h5>
+                        <p>Donec sed odio dui. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="temoignages">
+        <div class="container">
+            <h2>Témoignages</h2>
+            <div class="testimonial-container">
+                <div class="testimonial-card">
+                    <img src="https://images.pexels.com/photos/3945683/pexels-photo-3945683.jpeg?w=500&h=300&fit=crop" alt="Surfer">
+                    <div class="testimonial-card-content">
+                        <p>"Surfing's not a sport, it's a way of life, it's no hobby. It's a way of looking at that wave and saying, 'Hey bud, let's party!'"</p>
+                        <p class="author">Jeff, Avril 2019</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?w=500&h=300&fit=crop" alt="Van">
+                    <div class="testimonial-card-content">
+                        <p>Grâce à TSP je fais le tour du monde avec mon van et fais du surf ! Si l'expérience était à refaire je le ferais plein de fois.</p>
+                        <p class="author">Jean-Michel, Octobre 2018</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="bg-light-custom" id="prix">
+        <div class="container">
+            <h2>Prix</h2>
+            <div class="pricing-container">
+                <div class="price-card">
+                    <h5>Semaine d'essai</h5>
+                    <div class="price-amount">0€</div>
+                    <div class="price-details">
+                        Le kiff<br>
+                        A Bali<br>
+                        Pendant 1 semaine
+                    </div>
+                    <button class="btn btn-outline-primary">S'inscrire</button>
+                </div>
+                <div class="price-card featured">
+                    <h5>Early Bird</h5>
+                    <div class="price-amount">15€</div>
+                    <div class="price-details">
+                        Le kiff<br>
+                        A Bali<br>
+                        Pendant 12 semaines
+                    </div>
+                    <button class="btn btn-primary">S'inscrire</button>
+                </div>
+                <div class="price-card">
+                    <h5>En trois fois</h5>
+                    <div class="price-amount">7€ <span style="font-size: 1rem;">/mo</span></div>
+                    <div class="price-details">
+                        Le kiff<br>
+                        A Bali<br>
+                        Pendant 12 semaines
+                    </div>
+                    <button class="btn btn-outline-primary">S'inscrire</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; Bootstrap, et The Surfing Project</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
